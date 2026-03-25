@@ -1,267 +1,368 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NutriLoop | Coming Soon</title>
-    <meta name="description" content="NutriLoop is built for those who value consistency, performance, and smarter nutrition.">
-    <!-- Google Fonts: Inter -->
+    <title>Nutriloop | Structured Nutrition</title>
+    <meta name="description"
+        content="Structured nutrition, built for daily consistency. Nutriloop offers custom meals and transparent kitchen processes with subscription-based convenience.">
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- CSS Link -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
-    <!-- Google Icons -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" href="logo.png">
 </head>
+
 <body>
 
-    <!-- Subtle Background Elements -->
-    <div class="bg-blur blur-1"></div>
-    <div class="bg-blur blur-2"></div>
-
-    <!-- Premium Header / Navbar -->
-    <header class="header">
-        <div class="header-container">
-            <div class="nav-logo">
-                <img src="logo.png" alt="NutriLoop Logo" class="header-logo-img">
-            </div>
-            <nav class="nav-links">
-                <a href="#about">About</a>
-                <a href="#why">Why Us</a>
-                <button class="btn btn-primary btn-small" onclick="document.getElementById('notifySection').scrollIntoView({behavior: 'smooth', block: 'center'})">Get Access</button>
-            </nav>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <img src="logo.png" alt="Nutriloop" class="logo-img"
+                    onerror="this.outerHTML='<span class=\'logo-text\'>Nutriloop</span>'">
+            </a>
+            <ul class="nav-links">
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#plans">Plans</a></li>
+                <li><a href="#why-nutriloop">Why Us</a></li>
+            </ul>
+            <a href="#free-trial" class="btn btn-primary nav-btn">Get Started</a>
         </div>
-    </header>
+    </nav>
 
-    <!-- Hero Slider Section -->
-    <section class="hero-slider-section" id="hero">
-        <div class="slider-container" id="heroSlider">
-            <div class="slide active" style="background-image: url('meal.png');"></div>
-            <div class="slide" style="background-image: url('ingredients.png');"></div>
-            <div class="slide" style="background-image: url('delivery.png');"></div>
-            <div class="hero-overlay"></div>
-        </div>
-        
-        <button class="slider-btn prev-btn" onclick="moveSlide(-1)" aria-label="Previous Slide">
-            <span class="material-symbols-outlined">chevron_left</span>
-        </button>
-        <button class="slider-btn next-btn" onclick="moveSlide(1)" aria-label="Next Slide">
-            <span class="material-symbols-outlined">chevron_right</span>
-        </button>
-
-        <div class="hero-content-wrapper slide-up">
-            <div class="hero-content">
-                <img src="logo.png" alt="NutriLoop Logo" class="hero-logo-large hero-logo-bg">
+    <main>
+        <!-- 1. Hero Section -->
+        <section class="hero" id="hero">
+            <div class="container hero-content animate-on-scroll">
+                <div class="hero-text">
+                    <div class="badge">Coming Soon</div>
+                    <h1 class="headline">Where <span class="highlight">discipline</span> meets nutrition.</h1>
+                    <p class="subtext">
+                        Structured nutrition. Built for daily consistency.<br>
+                        Custom meals. Transparent kitchen. Fuel, Work and Repeat.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#free-trial" class="btn btn-primary">Get Started</a>
+                        <a href="#plans" class="btn btn-secondary text-btn">View Plans &rarr;</a>
+                    </div>
+                </div>
+                <div class="hero-visual interactive-hero">
+                    <div class="hero-card hc-1 shadow-lg">
+                        <img src="meal.png" alt="Clean meal boxes">
+                    </div>
+                    <div class="hero-card hc-2 shadow-lg">
+                        <img src="ingredients.png" alt="Fresh ingredients">
+                    </div>
+                    <div class="hero-card hc-3 shadow-lg">
+                        <img src="subscription_box.png" alt="Subscription Box">
+                    </div>
+                    <div class="hero-card hc-4 shadow-lg">
+                        <img src="live_kitchen.png" alt="Live Kitchen Transparency">
+                    </div>
+                </div>
             </div>
-            
-            <h2 class="tagline text-white">Personalized Nutrition, Delivered.</h2>
-            <p class="subtext text-white">Fresh, macro-calculated meals cooked daily for your taste, your goals, and your lifestyle.</p>
-            
-            <button class="btn btn-primary" id="notifyBtn" onclick="document.getElementById('notifySection').scrollIntoView({behavior: 'smooth', block: 'center'})">
-                Notify Me
-                <span class="material-symbols-outlined btn-icon">arrow_forward</span>
-            </button>
-        </div>
-    </section>
-
-    <main class="container">
-
-        <!-- About Section -->
-        <section class="about fade-in hidden" id="about">
-            <h2 class="section-title">What We Do</h2>
-            <p class="about-text">
-                NutriLoop is a premium Food & Beverage brand built to offer highly nutritious, person-to-person specific diet meals. Whether you're a dedicated gym-goer or a busy professional with no time to cook, we deliver fresh, tailored meals straight to you.
-            </p>
-        </section>
-
-        <!-- Target Audience Section -->
-        <section class="audience fade-in hidden" id="audience">
-            <h2 class="section-title">Who Is The Loop For?</h2>
-            <div class="cards-container">
-                <div class="card">
-                    <span class="material-symbols-outlined card-icon">bolt</span>
-                    <h3 class="card-title">The Gym Goer</h3>
-                    <p class="card-text">You train hard. Let us handle the nutrition. Customized protein, carbs, and calories to match your exact goals and gains.</p>
-                </div>
-                <div class="card">
-                    <span class="material-symbols-outlined card-icon">work</span>
-                    <h3 class="card-title">The Working Class</h3>
-                    <p class="card-text">Zero time to cook? No problem. We prepare and deliver fresh, healthy meals so you can stay focused without the hassle.</p>
-                </div>
-                <div class="card">
-                    <span class="material-symbols-outlined card-icon">restaurant</span>
-                    <h3 class="card-title">The Flavor Seeker</h3>
-                    <p class="card-text">Don't compromise on taste. Let us know what your taste buds crave, and we build your healthy macros around it.</p>
-                </div>
+            <div class="scroll-indicator">
+                <a href="#problem-solution">Scroll down</a>
             </div>
         </section>
 
-        <!-- Why NutriLoop Section -->
-        <section class="why-nutriloop fade-in hidden" id="why">
-            <div class="why-grid">
-                <div class="why-content">
-                    <h2 class="section-title text-left">What Makes Us Special?</h2>
-                    <ul class="bullet-list">
-                        <li>
-                            <span class="material-symbols-outlined bullet-icon">person</span>
-                            <div><strong>100% Personalization:</strong> Choose exactly what you want based on your taste buds, calorie needs, carbs, and protein.</div>
-                        </li>
-                        <li>
-                            <span class="material-symbols-outlined bullet-icon">local_shipping</span>
-                            <div><strong>Subscription Delivery System:</strong> Daily freshly cooked meals delivered directly to you so you never have to meal prep again.</div>
-                        </li>
-                        <li>
-                            <span class="material-symbols-outlined bullet-icon">share_location</span>
-                            <div><strong>Rapid Accessibility:</strong> Expanding to 50-100 dark kitchen outlets across the city near Gyms to ensure maximum outreach and freshness.</div>
-                        </li>
-                    </ul>
-                </div>
-                <div class="why-image">
-                    <img src="delivery.png" alt="NutriLoop Premium Delivery Box" class="dynamic-img rounded-img shadow-lg short-img" />
-                </div>
-            </div>
-        </section>
+        <!-- 2. Problem -> Solution -->
+        <section class="problem-solution" id="problem-solution">
+            <div class="container">
+                <div class="grid-2 animate-on-scroll">
+                    <div class="card problem-card">
+                        <div class="icon-wrap">
+                            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <h3>The Problem</h3>
+                        <ul class="clean-list">
+                            <li><svg viewBox="0 0 24 24" fill="none" class="list-icon">
+                                    <path d="M6 18L18 6M6 6l12 12" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" />
+                                </svg> Busy lifestyle</li>
+                            <li><svg viewBox="0 0 24 24" fill="none" class="list-icon">
+                                    <path d="M6 18L18 6M6 6l12 12" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" />
+                                </svg> Inconsistent diet</li>
+                            <li><svg viewBox="0 0 24 24" fill="none" class="list-icon">
+                                    <path d="M6 18L18 6M6 6l12 12" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" />
+                                </svg> No control over meals</li>
+                        </ul>
+                    </div>
 
-        <!-- How It Works Section -->
-        <section class="how-it-works fade-in hidden" id="how-it-works">
-            <h2 class="section-title">How It Works</h2>
-            <div class="steps-container">
-                <div class="step-card">
-                    <div class="step-number">1</div>
-                    <h3 class="step-title">Consult & Customize</h3>
-                    <p class="step-desc">Tell us your goals: weight loss, muscle gain, or healthy living. We match your macros.</p>
-                </div>
-                <div class="step-card">
-                    <div class="step-number">2</div>
-                    <h3 class="step-title">Expert Meal Planning</h3>
-                    <p class="step-desc">Our nutritionists and top chefs craft a personalized, delicious weekly menu just for you.</p>
-                </div>
-                <div class="step-card">
-                    <div class="step-number">3</div>
-                    <h3 class="step-title">Cooked & Delivered</h3>
-                    <p class="step-desc">Meals are prepared fresh daily using premium ingredients and delivered straight to your door.</p>
-                </div>
-                <div class="step-card">
-                    <div class="step-number">4</div>
-                    <h3 class="step-title">Track & Evolve</h3>
-                    <p class="step-desc">Monitor your progress. We adjust your plan dynamically as your body and goals evolve.</p>
+                    <div class="card solution-card">
+                        <div class="icon-wrap success">
+                            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                        </div>
+                        <h3 class="highlight">The Nutriloop Solution</h3>
+                        <ul class="clean-list">
+                            <li><svg viewBox="0 0 24 24" fill="none" class="list-icon check">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"
+                                        stroke="currentColor" stroke-width="2" />
+                                </svg> Custom meal selection</li>
+                            <li><svg viewBox="0 0 24 24" fill="none" class="list-icon check">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"
+                                        stroke="currentColor" stroke-width="2" />
+                                </svg> Subscription convenience</li>
+                            <li><svg viewBox="0 0 24 24" fill="none" class="list-icon check">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"
+                                        stroke="currentColor" stroke-width="2" />
+                                </svg> Consistent quality</li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- Meal Plans Section -->
-        <section class="meal-plans fade-in hidden" id="plans">
-            <h2 class="section-title">Explore Our Plans</h2>
-            <div class="plans-grid">
-                <div class="plan-card">
-                    <div class="plan-badge">Most Popular</div>
-                    <h3 class="plan-name">Weight Loss</h3>
-                    <p class="plan-kcal">1200 - 1400 kcal</p>
-                    <p class="plan-desc">Low carb, high protein. Perfect for gradual, steady fat loss without losing energy.</p>
-                </div>
-                <div class="plan-card">
-                    <h3 class="plan-name">Athletic Boost</h3>
-                    <p class="plan-kcal">1500 - 1800 kcal</p>
-                    <p class="plan-desc">Rich in lean protein and complex carbs to fuel heavy lifts and accelerate recovery.</p>
-                </div>
-                <div class="plan-card">
-                    <h3 class="plan-name">Healthy Everyday</h3>
-                    <p class="plan-kcal">1400 - 1600 kcal</p>
-                    <p class="plan-desc">Balanced macros for busy professionals wanting to maintain weight and maximize focus.</p>
-                </div>
-                <div class="plan-card">
-                    <h3 class="plan-name">Keto / Low Carb</h3>
-                    <p class="plan-kcal">1300 - 1500 kcal</p>
-                    <p class="plan-desc">High fat, moderate protein, very low carb to keep you in a state of optimal ketosis.</p>
+        <!-- 3. How It Works -->
+        <section class="how-it-works bg-soft" id="how-it-works">
+            <div class="container center-text animate-on-scroll">
+                <h2 class="section-title">How It Works</h2>
+                <div class="steps-grid mt-4">
+                    <div class="step-item">
+                        <div class="step-number">1</div>
+                        <h3>Choose Your Plan</h3>
+                        <p>Select a subscription that fits your lifestyle, whether weekly or monthly.</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">2</div>
+                        <h3>Customize Meals</h3>
+                        <p>Pick your nutrition-focused meals, veg or non-veg, tailored to your macros.</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">3</div>
+                        <h3>Delivery or Dine-In</h3>
+                        <p>Enjoy hassle-free deliveries straight to your door, or dine-in to experience our live
+                            kitchen.</p>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- Sample Menu Section -->
-        <section class="sample-menu fade-in hidden" id="menu">
-            <h2 class="section-title">Healthy eating has never tasted so good</h2>
-            <p class="subtext">A sneak peek into our rotating daily menu</p>
-            <div class="menu-grid">
-                <div class="menu-item">
-                    <span class="menu-type">LUNCH</span>
-                    <h4 class="menu-name">Lemon-Mustard Fish on Broken Wheat</h4>
-                </div>
-                <div class="menu-item">
-                    <span class="menu-type">DINNER</span>
-                    <h4 class="menu-name">Stuffed Chicken with Veggies & Quinoa</h4>
-                </div>
-                <div class="menu-item">
-                    <span class="menu-type">BREAKFAST</span>
-                    <h4 class="menu-name">Egg Florentine on Sourdough Toast</h4>
-                </div>
-                <div class="menu-item">
-                    <span class="menu-type">SNACK</span>
-                    <h4 class="menu-name">Thai Pumpkin Soup with Herbs</h4>
+        <!-- 4. Product Section -->
+        <section class="product" id="product">
+            <div class="container animate-on-scroll">
+                <div class="grid-2 align-center">
+                    <div class="product-visual interactive-gallery">
+                        <div class="image-card card-1 shadow-lg">
+                            <img src="subscription_box.png" alt="Subscription Box">
+                        </div>
+                        <div class="image-card card-2 shadow-lg">
+                            <img src="live_kitchen.png" alt="Live Kitchen Transparency">
+                        </div>
+                        <div class="image-card card-3 shadow-lg">
+                            <img src="custom_meal.png" alt="Meal Customization">
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h2 class="section-title">Designed for Your Goals</h2>
+                        <ul class="feature-list mt-3">
+                            <li>
+                                <strong>Veg + Non-Veg Options</strong>
+                                <p>Diverse menus keeping strict distinct preparation standards.</p>
+                            </li>
+                            <li>
+                                <strong>Nutrition-Focused</strong>
+                                <p>Calculated macros to support your daily energy and overall wellness.</p>
+                            </li>
+                            <li>
+                                <strong>Build Your Own Meal</strong>
+                                <p>Ultimate flexibility. You control exactly what goes on your plate.</p>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- Loop Concept Section -->
-        <section class="loop-concept fade-in hidden" id="loop-concept">
-            <img src="ingredients.png" alt="Fresh Raw Ingredients" class="loop-background-img" />
-            <div class="loop-content">
-                <p class="loop-text">Eat with purpose. Train with intensity. Recover with precision. <br><strong>Repeat indefinitely.</strong></p>
+        <!-- 5. Subscription Plans -->
+        <section class="plans" id="plans">
+            <div class="container center-text animate-on-scroll">
+                <h2 class="section-title">Subscription Plans</h2>
+                <p class="section-sub">Simple, flexible commitments.</p>
+                <div class="pricing-grid mt-4">
+                    <div class="plan-card">
+                        <h3>3-Day</h3>
+                        <p class="desc">Trial commitment</p>
+                        <div class="features">
+                            <span>Test our quality</span>
+                            <span>Full menu access</span>
+                        </div>
+                    </div>
+                    <div class="plan-card">
+                        <h3>Weekly</h3>
+                        <p class="desc">5 meals</p>
+                        <div class="features">
+                            <span>Flexible scheduling</span>
+                            <span>Weekend pause</span>
+                        </div>
+                    </div>
+                    <div class="plan-card popular">
+                        <div class="tag">Most Popular</div>
+                        <h3>Monthly</h3>
+                        <p class="desc">Discounted pricing</p>
+                        <div class="features">
+                            <span>Best value</span>
+                            <span>Exclusive menu options</span>
+                        </div>
+                    </div>
+                    <div class="plan-card">
+                        <h3>Custom</h3>
+                        <p class="desc">Based on your specific goal</p>
+                        <div class="features">
+                            <span>1-on-1 diet matching</span>
+                            <span>Build your routine</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- 9. Pricing Preview -->
+                <div class="pricing-preview mt-3">
+                    <p class="lock-text"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0110 0v4"></path>
+                        </svg> Exact pricing to be disclosed soon.</p>
+                </div>
             </div>
         </section>
 
-        <!-- Coming Soon & Email Collection Section -->
-        <section class="coming-soon fade-in hidden" id="notifySection">
-            <h3 class="launch-text">Launching Soon</h3>
-            
-            <form class="early-access-form" id="earlyAccessForm">
-                <div class="input-group">
-                    <span class="material-symbols-outlined input-icon">mail</span>
-                    <input type="email" id="emailInput" placeholder="Enter your email" required aria-label="Email Address">
+        <!-- 6. Why Nutriloop -->
+        <section class="why-us bg-soft" id="why-nutriloop">
+            <div class="container animate-on-scroll">
+                <div class="grid-2 align-center mt-responsive">
+                    <div class="why-text">
+                        <h2 class="section-title">Why Nutriloop?</h2>
+                        <div class="why-grid mt-3">
+                            <div class="why-item">
+                                <h4>Live Kitchen Transparency</h4>
+                            </div>
+                            <div class="why-item">
+                                <h4>High Customization</h4>
+                            </div>
+                            <div class="why-item">
+                                <h4>Designed for Everyday Health</h4>
+                            </div>
+                            <div class="why-item">
+                                <h4>Consistent Macros</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="visual-abstract">
+                        <div class="flip-card">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front shadow-lg">
+                                    <img src="chicken_meal.png" alt="Healthy Chicken and Bread Meal">
+                                </div>
+                                <div class="flip-card-back shadow-lg">
+                                    <h3>Macro Breakdown</h3>
+                                    <div class="macro-list mt-2">
+                                        <div class="macro-item">
+                                            <span>Calories</span>
+                                            <strong>520 kcal</strong>
+                                        </div>
+                                        <div class="macro-item">
+                                            <span>Protein</span>
+                                            <strong>40g</strong>
+                                        </div>
+                                        <div class="macro-item">
+                                            <span>Carbs</span>
+                                            <strong>45g</strong>
+                                        </div>
+                                        <div class="macro-item">
+                                            <span>Fats</span>
+                                            <strong>15g</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <button type="submit" class="btn btn-secondary">Get Early Access</button>
-            </form>
-            <p class="success-message hidden" id="successMessage">You're on the list! We'll be in touch soon.</p>
+            </div>
         </section>
 
+        <!-- 8. Delivery Model -->
+        <section class="delivery" id="delivery">
+            <div class="container animate-on-scroll">
+                <div class="delivery-box shadow">
+                    <h3>Delivery Model</h3>
+                    <div class="delivery-options mt-2">
+                        <div class="del-option text-center">
+                            <strong>Daily Delivery</strong>
+                            <p>Fresh every day</p>
+                        </div>
+                        <div class="del-divider">OR</div>
+                        <div class="del-option text-center">
+                            <strong>Batch Delivery</strong>
+                            <p>Prep for the week</p>
+                        </div>
+                        <div class="del-divider">OR</div>
+                        <div class="del-option text-center">
+                            <strong>Both Options</strong>
+                            <p>Mix and match</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. Free Trial Section & 11. Final CTA -->
+        <section class="cta-section" id="free-trial">
+            <div class="container center-text animate-on-scroll">
+                <div class="cta-card">
+                    <h2>Start your plan today</h2>
+                    <p>Free trial available for early signups.</p>
+                    <div class="cta-actions mt-3">
+                        <button class="btn btn-primary" onclick="alert('Trial booking coming soon!')">Book Free
+                            Trial</button>
+                        <a href="#plans" class="btn btn-secondary">Get Started</a>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
-    <!-- Footer -->
-    <footer class="footer fade-in hidden">
-        <div class="footer-content">
-            <span class="footer-brand">© NutriLoop</span>
-            <div class="social-links">
-                <!-- Instagram -->
-                <a href="#" aria-label="Instagram" class="social-icon">
-                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-                </a>
-                <!-- Twitter -->
-                <a href="https://x.com/nutriloop" aria-label="Twitter" target="_blank" rel="noopener noreferrer" class="social-icon">
-                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg>
-                </a>
-                <!-- Facebook -->
-                <a href="https://www.facebook.com/profile.php?id=61578718336092" aria-label="Facebook" target="_blank" rel="noopener noreferrer" class="social-icon">
-                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
-                </a>
-                <!-- LinkedIn -->
-                <a href="https://www.linkedin.com/company/nutri-loop/?viewAsMember=true" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer" class="social-icon">
-                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-                </a>
-                <!-- Email -->
-                <a href="mailto:nutriloop.connect@gmail.com" aria-label="Email" class="social-icon">
-                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                </a>
-                <!-- Phone -->
-                <a href="tel:#" aria-label="Phone" class="social-icon">
-                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                </a>
+    <!-- 12. Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <span class="logo-text">Nutriloop</span>
+                    <p class="mt-1 opacity-70">Structured nutrition for the disciplined.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Contact</h4>
+                    <a href="mailto:nutriloop.connect@gmail.com">nutriloop.connect@gmail.com</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Location</h4>
+                    <p>New Delhi, India</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Social</h4>
+                    <a href="https://www.linkedin.com/company/nutri-loop/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                    <a href="https://www.facebook.com/profile.php?id=61578718336092" target="_blank" rel="noopener noreferrer">Facebook</a>
+                    <a href="https://x.com/nutriloop" target="_blank" rel="noopener noreferrer">Twitter</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Nutriloop. All rights reserved.</p>
+                <div class="terms">
+                    <a href="#">Terms & Conditions</a>
+                    <a href="#">Privacy Policy</a>
+                </div>
             </div>
         </div>
     </footer>
 
-    <!-- JavaScript Link -->
     <script src="script.js"></script>
 </body>
+
 </html>
